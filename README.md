@@ -2,7 +2,7 @@
 
 Ranks 2027 NFL Draft prospects by a weighted score.
 
-> **Note on the data:** this repo ships with a small set of **illustrative placeholder** prospects so the script runs and the output shape is visible. The names are real 2027-eligible players, but the `grade`, `combine_score` and `production_score` values are made up. Replace them with your own scouted numbers. The `source` column on every row exists so you can record where each figure came from.
+> **Note on the data:** `data/prospects.csv` holds **32 real 2027 draft prospects**, ordered by a consensus of public big boards as of November 2026 (Pro Football Network, NFL Draft Countdown, DraftTek and ESPN's Mel Kiper). Each player's `grade` is that consensus rank converted to a 0–100 scale. The NFL Combine isn't until February 2027, so `combine_score` and `production_score` are set equal to `grade` for now, which means the ranking currently matches the consensus order. Swap in real combine and production numbers as they come out and the weighted score takes over. The `source` column records all of this on every row.
 
 ## What the weighted score means
 
@@ -22,16 +22,18 @@ Every input is on a **0–100 scale**. The weights live at the top of `main.py` 
 
 > **This is a projection, not a prediction.** The script orders prospects by the numbers you feed it. It knows nothing about injuries, scheme fit, character, or anything a scout sees on film. Treat the output as one opinion among many, not a mock draft.
 
-## Example output (placeholder data)
+## Example output
 
 ```
 Rank  Score    Name                   Pos    School
 --------------------------------------------------------------------
-1     94.30    Jeremiah Smith         WR     Ohio State
-2     89.20    Caleb Downs            S      Ohio State
-3     88.80    Arch Manning           QB     Texas
-4     87.20    Carnell Tate           WR     Ohio State
-5     83.80    Dylan Raiola           QB     Nebraska
+1     97.00    Jeremiah Smith         WR     Ohio State
+2     96.20    Colin Simmons          EDGE   Texas
+3     95.40    Dylan Stewart          EDGE   South Carolina
+4     94.60    Leonard Moore          CB     Notre Dame
+5     93.80    Drew Mestemaker        QB     Oklahoma State
+...
+32    72.20    Ty Benefield           S      LSU
 ```
 
 With the default 50/20/30 weights, a high grade dominates: an elite grade plus solid production beats a great combine score alone.
