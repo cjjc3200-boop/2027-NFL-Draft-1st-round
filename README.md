@@ -2,7 +2,7 @@
 
 Ranks 2027 NFL Draft prospects by a weighted score.
 
-> **Note on the data:** `data/prospects.csv` holds **32 real 2027 draft prospects**, ordered by a consensus of public big boards as of November 2026 (Pro Football Network, NFL Draft Countdown, DraftTek and ESPN's Mel Kiper). Each player's `grade` is that consensus rank converted to a 0–100 scale. The NFL Combine isn't until February 2027, so `combine_score` and `production_score` are set equal to `grade` for now, which means the ranking currently matches the consensus order. Swap in real combine and production numbers as they come out and the weighted score takes over. The `source` column records all of this on every row.
+> **Note on the data:** `data/prospects.csv` holds the **top 32 players from [Pro Football Network's 2027 Big Board](https://www.profootballnetwork.com/nfl-draft-hq/big-board)** (updated November 25, 2026). Each player's `grade` is their PFN Score (0–100). The NFL Combine isn't until February 2027, so `combine_score` and `production_score` are set equal to `grade` for now. Until real numbers go in, the ranking is simply PFN Score order, which differs slightly from PFN's own rank order because PFN's ranks and scores don't always line up. The `source` column records each player's PFN rank.
 
 ## What the weighted score means
 
@@ -27,13 +27,14 @@ Every input is on a **0–100 scale**. The weights live at the top of `main.py` 
 ```
 Rank  Score    Name                   Pos    School
 --------------------------------------------------------------------
-1     97.00    Jeremiah Smith         WR     Ohio State
-2     96.20    Colin Simmons          EDGE   Texas
-3     95.40    Dylan Stewart          EDGE   South Carolina
-4     94.60    Leonard Moore          CB     Notre Dame
-5     93.80    Drew Mestemaker        QB     Oklahoma State
+1     96.10    Jeremiah Smith         WR     Ohio State
+2     90.30    Colin Simmons          EDGE   Texas
+3     90.20    Dylan Stewart          EDGE   South Carolina
+4     90.20    Leonard Moore          CB     Notre Dame
+5     90.10    Charlie Becker         WR     Indiana
+6     88.80    CJ Carr                QB     Notre Dame
 ...
-32    72.20    Ty Benefield           S      LSU
+32    84.50    Ahmad Moten Sr.        DT     Miami (FL)
 ```
 
 With the default 50/20/30 weights, a high grade dominates: an elite grade plus solid production beats a great combine score alone.
